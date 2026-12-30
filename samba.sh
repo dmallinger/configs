@@ -6,8 +6,8 @@ if [ "$EUID" -eq 0 ]
   exit
 fi
 
-sudo apt update
-sudo apt install samba smbclient
+sudo apt -y update
+sudo apt -y install samba smbclient
 
 if grep -qxF "# CUSTOM_SAMBA_IS_DEFINED" /etc/samba/smb.conf; then
   if grep -qxF "[$USER]" /etc/samba/smb.conf; then
