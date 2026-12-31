@@ -25,7 +25,7 @@ apt install -y pavucontrol # helps audio out over HDMI on Ubuntu
 # Run the other configuration scripts
 sudo conf/ssh.sh
 sudo conf/security.sh
-sudo conf/samba.sh
+conf/samba.sh
 sudo conf/ddns.sh
 # the python script installs uv and this requires a refresh of the shell before executing
 sudo conf/python.sh; exec $SHELL
