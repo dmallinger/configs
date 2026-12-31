@@ -27,18 +27,23 @@ echo '
 # Create a new UV virtual environment
 # Example usage: venv base
 # With a python version: venv base 3.12
+# List all current venvs: venv -l
 function venv {
     local NAME=$1
     local VERSION=$2
 
-    if [ -z "$NAME" ]; then
-        echo "Please pass a name for your venv."
-    else
-        if [ -z "$VERSION" ]; then
-            uv venv ~/venv/$NAME
+    if [ "$NAME" = "-l" ]; then
+        if [ -d ~/venv ]; then
+            command ls -1 ~/venv
         else
-            uv venv --python $VERSION ~/venv/$NAME
+            echo "No venvs found: ~/venv does not exist."
         fi
+    elif [ -z "$NAME" ]; then
+        echo "Please pass a name for your venv, or -l to list existing ones."
+    elif [ -z "$VERSION" ]; then
+        uv venv ~/venv/"$NAME"
+    else
+        uv venv --python "$VERSION" ~/venv/"$NAME"
     fi
 }
 
