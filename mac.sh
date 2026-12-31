@@ -67,7 +67,7 @@ function gen_pass {
   if [ -z "$length" ]; then
     length=20
   fi
-  echo $(cat /dev/urandom | LC_ALL=C tr -dc 'a-hj-kp-tw-yAE-HJ-KP-RT-Y2-69!@#&?+=' | fold -$length | head -1)
+  echo $(cat /dev/urandom | LC_ALL=C tr -dc '\''a-hj-kp-tw-yAE-HJ-KP-RT-Y2-69!@#&?+='\'' | fold -$length | head -1)
 }
 
 
