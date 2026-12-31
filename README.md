@@ -1,6 +1,6 @@
-# Scripts
+# Configs 
 
-### Contains various scripts for convenience
+### Contains various scripts for convenience installation and configuration of desktops
 Primary scripts: 
 
 1. `ubuntu.sh`: Configure an Ubuntu desktop as a development server
