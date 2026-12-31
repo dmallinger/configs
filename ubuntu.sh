@@ -1,24 +1,24 @@
 #!/bin/bash -e
 
 # this script must be run as root
-if [ "$EUID" -ne 0 ]
-  then echo "Please re-run as root (i.e. sudo [this script].sh)."
+if [ "$EUID" -eq 0 ]
+  then echo "Please re-run NOT as root. Some scripts called will configure user-specific options."
   exit
 fi
 
 # Start by updating
-apt update -y
-apt upgrade -y
+sudo apt update -y
+sudo apt upgrade -y
 
 # Fix audio out over HDMI
-apt install -y pavucontrol
+sudo apt install -y pavucontrol
 
 # Set up auto updates
-apt install -y unattended-upgrades
-dpkg-reconfigure -f noninteractive --priority=low unattended-upgrades
-sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot "false".*$/Unattended-Upgrade::Automatic-Reboot "true";/g' /etc/apt/apt.conf.d/50unattended-upgrades
-sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot-WithUsers.*$/Unattended-Upgrade::Automatic-Reboot-WithUsers "true";/g' /etc/apt/apt.conf.d/50unattended-upgrades
-sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot-Time.*$/Unattended-Upgrade::Automatic-Reboot-Time "04:00";/g' /etc/apt/apt.conf.d/50unattended-upgrades
+sudo apt install -y unattended-upgrades
+sudo dpkg-reconfigure -f noninteractive --priority=low unattended-upgrades
+sudo sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot "false".*$/Unattended-Upgrade::Automatic-Reboot "true";/g' /etc/apt/apt.conf.d/50unattended-upgrades
+sudo sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot-WithUsers.*$/Unattended-Upgrade::Automatic-Reboot-WithUsers "true";/g' /etc/apt/apt.conf.d/50unattended-upgrades
+sudo sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot-Time.*$/Unattended-Upgrade::Automatic-Reboot-Time "04:00";/g' /etc/apt/apt.conf.d/50unattended-upgrades
 
 # Run the other configuration scripts
 conf/apps.sh
