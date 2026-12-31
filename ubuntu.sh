@@ -21,12 +21,13 @@ sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot-WithUsers.*$/Unattended-Upgrad
 sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot-Time.*$/Unattended-Upgrade::Automatic-Reboot-Time "04:00";/g' /etc/apt/apt.conf.d/50unattended-upgrades
 
 # Run the other configuration scripts
-sudo conf/ssh.sh
 conf/apps.sh
 conf/samba.sh
+sudo conf/ssh.sh
 # the python script installs uv and this requires a refresh of the shell before executing
 sudo conf/python.sh; exec $SHELL
 sudo conf/ai.sh
+# security will update sudo with a 2FA requirement so run this last as to not disrupt the other installation scripts
 sudo conf/security.sh
 
 echo "Full config.sh setup is complete! As a reminder, you will need to:
