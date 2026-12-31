@@ -25,7 +25,7 @@ conf/apps.sh
 conf/samba.sh
 sudo conf/ssh.sh
 # the python script installs uv and this requires a refresh of the shell before executing
-sudo conf/python.sh; exec $SHELL
+sudo conf/python.sh
 sudo conf/ai.sh
 # security will update sudo with a 2FA requirement so run this last as to not disrupt the other installation scripts
 sudo conf/security.sh
