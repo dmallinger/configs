@@ -61,7 +61,7 @@ function activate {
         else
             deactivate || echo "[INFO] No active venv to deactivate"
             source $ACTIVATE_FILE
-            alias notebook="jupyter notebook --ip=0.0.0.0 --no-browser &"
+            alias notebook="jupyter notebook --ip=127.0.0.1 --no-browser"
             PS1="($NAME) \[\e[166;33;82m\e[1m\]\w\[\e[m\]\\$ "
         fi
     fi
