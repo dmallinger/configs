@@ -8,11 +8,19 @@ fi
 
 # Install Homebrew and then helpful packages both for command line and GUI
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)" # make `brew` available
 brew install -y git gh autossh parallel wget vim
 brew install -y --cask google-chrome zoom visual-studio-code vlc claude yubico-authenticator
 
 # Install UV, the Python env manager
 curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env # make uv available
+
+# Helpful aliases
+echo '
+alias ll="ls -l"
+alias la="ls -al"
+' >> ~/.zshrc
 
 # Helpful functions for working with UV
 echo '
@@ -69,8 +77,6 @@ function gen_pass {
   fi
   echo $(cat /dev/urandom | LC_ALL=C tr -dc '\''a-hj-kp-tw-yAE-HJ-KP-RT-Y2-69!@#&?+='\'' | fold -$length | head -1)
 }
-
-
 
 # Tunnel to host 
 # Takes parameters by order and then opens an SSH tunnel that allows
