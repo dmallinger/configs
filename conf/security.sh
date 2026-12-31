@@ -11,19 +11,26 @@ fi
 apt update -y
 apt upgrade -y
 
-
 # Update `su` to only be runnable by root.  Other users will need to `sudo su`
 sed -i 's/^.*auth[[:space:]]*required[[:space:]]*pam_wheel.so$/auth\trequired\tpam_wheel.so/g' /etc/pam.d/su
 
-
 # Disable root SSH login
 sed -i 's/^.*PermitRootLogin.*$/PermitRootLogin no/g' /etc/ssh/sshd_config
+
 # Move SSH to a nonstandard port
 sed -i 's/^.*Port 22.*$/Port 2222/g' /etc/ssh/sshd_config
+
 # And ensure SSH supports 2FA
 sed -i 's/^UsePAM.*$/UsePAM yes/g' /etc/ssh/sshd_config
 sed -i 's/^KbdInteractiveAuthentication.*$/KbdInteractiveAuthentication yes/g' /etc/ssh/sshd_config
 
+# Update PAM to require 2FA on SSH as well as `sudo`
+echo "#
+# /etc/pam.d/common-2fa - settings for requiring 2FA
+# 
+auth    required    pam_google_authenticator.so" > /etc/pam.d/common-2fa
+echo "@include common-2fa" >> /etc/pam.d/sshd
+echo "@include common-2fa" >> /etc/pam.d/sudo
 
 # Install and enable Fail2Ban to block attacks
 apt install -y fail2ban sendmail
@@ -35,24 +42,17 @@ bantime = 1800
 
 [sshd]
 port    = 2222" >> /etc/fail2ban/jail.local
+
 # Open the firewall and enable fail2ban
 ufw allow 2222
 ufw enable
 
+# Ensure all services are running with the right configs
+systemctl restart ssh fail2ban sendmail pcscd
 
 # This will allow us to make and require 2FA tokens for users.
 # Despite the name, the Google apps will not be required by users
 apt install -y libpam-google-authenticator
-
-
-# Update PAM to require 2FA on SSH as well as `sudo`
-echo "#
-# /etc/pam.d/common-2fa - settings for requiring 2FA
-# 
-auth    required    pam_google_authenticator.so" > /etc/pam.d/common-2fa
-echo "@include common-2fa" >> /etc/pam.d/sshd
-echo "@include common-2fa" >> /etc/pam.d/sudo
-
 
 # Install Yubico Authenticator
 apt install -y pcscd
@@ -61,11 +61,6 @@ curl -o /tmp/yubico-authenticator.tar.gz https://developers.yubico.com/yubioath-
 mkdir /etc/yubico-authenticator
 tar -xzf /tmp/yubico-authenticator.tar.gz -C /etc/yubico-authenticator --strip-components=1
 ln -s /etc/yubico-authenticator/authenticator /usr/local/bin/yubico-authenticator
-
-
-# Ensure all services are running with the right configs
-systemctl restart ssh fail2ban sendmail pcscd
-
 
 # Exiting
 echo '
