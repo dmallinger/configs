@@ -6,15 +6,20 @@ if [ "$EUID" -eq 0 ]
   exit
 fi
 
-
+# Install Homebrew and then helpful packages both for command line and GUI
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install -y autossh
+brew install -y git gh autossh parallel wget vim
+brew install -y --cask google-chrome zoom visual-studio-code vlc claude yubico-authenticator
 
+# Install UV, the Python env manager
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-
+# Helpful functions for working with UV
 echo '
 
+# Create a new UV virtual environment
+# Example usage: venv base
+# With a python version: venv base 3.12
 function venv {
     local NAME=$1
     local VERSION=$2
@@ -30,6 +35,8 @@ function venv {
     fi
 }
 
+# Activate an existing UV virtual environment
+# Example usage: activate base
 function activate {
     local NAME=$1
     
@@ -46,5 +53,31 @@ function activate {
             PS1="($NAME) \[\e[166;33;82m\e[1m\]\w\[\e[m\]\\$ "
         fi
     fi
+}
+' >> ~/.zshrc
+
+
+# Helpful functions for Mac working in general
+echo '
+# Generate Password
+# Takes a parameter (default 20) and returns a random password
+# of that length with easy to delineate characters.
+function gen_pass {
+  local length=$1
+  if [ -z "$length" ]; then
+    length=20
+  fi
+  echo $(cat /dev/urandom | LC_ALL=C tr -dc 'a-hj-kp-tw-yAE-HJ-KP-RT-Y2-69!@#&?+=' | fold -$length | head -1)
+}
+
+
+
+# Tunnel to host 
+# Takes parameters by order and then opens an SSH tunnel that allows
+# you to open notebooks and other services on the remote server locally.
+#
+# Example usage: `ssh_tunnel hostname 22 8888 8888`
+function ssh_tunnel {
+  ssh -p $2 -N -f -L localhost:${4}:localhost:$3 $1
 }
 ' >> ~/.zshrc

@@ -26,7 +26,6 @@ apt install -y pavucontrol # helps audio out over HDMI on Ubuntu
 sudo conf/ssh.sh
 sudo conf/security.sh
 conf/samba.sh
-sudo conf/ddns.sh
 # the python script installs uv and this requires a refresh of the shell before executing
 sudo conf/python.sh; exec $SHELL
 sudo conf/ai.sh
@@ -34,5 +33,4 @@ sudo conf/ai.sh
 echo "Full config.sh setup is complete! As a reminder, you will need to:
 
 1. Run `google-authenticator -t -d -f -w 3 -u -l "$USER@$HOSTNAME"` to enable your 2FA.
-2. Edit /etc/dynu/cron.sh and update the USERNAME and PASSWORD. Note, the password is the IP update password, not login!
 "
