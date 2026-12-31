@@ -9,7 +9,6 @@ fi
 
 # install ollama
 curl -fsSL https://ollama.com/install.sh | sh
-#sed -i 's/^\[Service\]$/[Service]\nEnvironment="OLLAMA_HOST=0.0.0.0"/g' /etc/systemd/system/ollama.service
 systemctl daemon-reload
 systemctl restart ollama
 
@@ -36,6 +35,7 @@ Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
 WantedBy=default.target
 ' > /etc/systemd/system/open-webui.service
 
+# run the open-webui service
 systemctl daemon-reload
 systemctl enable open-webui.service
 systemctl restart open-webui.service
@@ -65,6 +65,7 @@ Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
 WantedBy=default.target
 ' > /etc/systemd/system/comfyui.service
 
+# run the comfycui service
 systemctl daemon-reload
 systemctl enable comfyui.service
 systemctl restart comfyui.service

@@ -8,17 +8,15 @@ fi
 
 
 # Start by updating
-apt -y update
-apt -y upgrade
+apt update -y
+apt upgrade -y
 
 
 # Update `su` to only be runnable by root.  Other users will need to `sudo su`
 sed -i 's/^.*auth[[:space:]]*required[[:space:]]*pam_wheel.so$/auth\trequired\tpam_wheel.so/g' /etc/pam.d/su
 
 
-# Ubuntu desktop doesn't include SSH by default
-apt install -y openssh-server
-# Disable root login
+# Disable root SSH login
 sed -i 's/^.*PermitRootLogin.*$/PermitRootLogin no/g' /etc/ssh/sshd_config
 # Move SSH to a nonstandard port
 sed -i 's/^.*Port 22.*$/Port 2222/g' /etc/ssh/sshd_config

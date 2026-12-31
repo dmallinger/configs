@@ -7,8 +7,8 @@ if [ "$EUID" -ne 0 ]
 fi
 
 # Start by updating
-apt -y update
-apt -y upgrade
+apt update -y
+apt upgrade -y
 
 # Set up auto updates
 apt install -y unattended-upgrades
@@ -21,3 +21,18 @@ sed -i 's/^.*Unattended-Upgrade::Automatic-Reboot-Time.*$/Unattended-Upgrade::Au
 apt install -y screen tmux xscreensaver
 apt install -y vim curl git npm
 apt install -y pavucontrol # helps audio out over HDMI on Ubuntu
+
+# Run the other configuration scripts
+sudo conf/ssh.sh
+sudo conf/security.sh
+sudo conf/samba.sh
+sudo conf/ddns.sh
+# the python script installs uv and this requires a refresh of the shell before executing
+sudo conf/python.sh; exec $SHELL
+sudo conf/ai.sh
+
+echo "Full config.sh setup is complete! As a reminder, you will need to:
+
+1. Run `google-authenticator -t -d -f -w 3 -u -l "$USER@$HOSTNAME"` to enable your 2FA.
+2. Edit /etc/dynu/cron.sh and update the USERNAME and PASSWORD. Note, the password is the IP update password, not login!
+"

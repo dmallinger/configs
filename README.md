@@ -3,13 +3,16 @@
 ### Contains various scripts for convenience
 Included scripts: 
 
-1. `setup.sh`: Inititalization of desktop to ensure updates, etc.
-1. `python.sh`: System-wide Python setup with uv.
-1. `security.sh`: Improves machine security with:
+1. `config.sh`: Runs all configuration scripts
+1. `conf/setup.sh`: Inititalization of desktop to ensure updates, etc.
+1. `conf/ssh.sh`: Enables SSH
+1. `conf/security.sh`: Improves machine security with:
 	1. User restrictions (e.g. sudo to su)
-	1. 2FA
+	1. 2FA for remote logins and sudo access
 	1. Brute force detection and blocking
-	1. Various 2FA token tools
-1. `ai.sh`: Local LLM setup and tooling. `python.sh` must be run first!
-1. `ddns.sh`: Helper for updating DDNS with Dynu
-1. `utils.sh`: Helper functions and aliases that can be put into or referenced from a bashrc file.
+1. `conf/python.sh`: System-wide Python setup with uv.
+1. `conf/ai.sh`: Local LLM setup and tooling, including Ollama, Open WebUI, and ComfyUI. `python.sh` must be run first!
+1. `conf/ddns.sh`: Helper for updating DDNS with Dynu
+1. `conf/samba.sh`: Sets up an SMB mount for the active user, pointing to their home directory.
+    * Note: SMB is only allowed from the localhost and requires an SSH tunnel remotely (port 445)
+1. `utils.sh`: Helper functions, including an SSH tunnel helper.

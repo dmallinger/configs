@@ -9,7 +9,13 @@ fi
 # install uv
 curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
 
-# give all users a few handy aliases
+# Give all users a few handy aliases.  Examples with clarification below.
+#
+# `venv base` will make a new virtual environment named "base" with the default python.
+# `venv base 3.12` will make a new virtual environment named base with python==3.12.
+#
+# `activate base` will run the activation script for the venv named base as well as
+# add the shortcut `notebook` which runs a notebook in the current venv.
 echo '
 
 function venv {
