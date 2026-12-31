@@ -24,7 +24,6 @@ alias la="ls -al"
 
 # Helpful functions for working with UV
 echo '
-
 # Create a new UV virtual environment
 # Example usage: venv base
 # With a python version: venv base 3.12
