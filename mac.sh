@@ -10,7 +10,7 @@ fi
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/opt/homebrew/bin/brew shellenv)" # make `brew` available
 brew install -y git gh autossh parallel wget vim
-brew install -y --cask google-chrome zoom visual-studio-code vlc claude enpass yubico-authenticator
+brew install -y --cask google-chrome zoom visual-studio-code vlc claude keepassxc yubico-authenticator
 
 # Install UV, the Python env manager
 curl -LsSf https://astral.sh/uv/install.sh | sh
